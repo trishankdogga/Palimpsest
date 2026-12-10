@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduVantage — Categories</title>
+<link rel="stylesheet" href="first.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav__logo">🎓 EduVantage</div>
+  <div class="nav__search">🔍 <input type="text" placeholder="Search courses..."></div>
+  <div class="nav__links">
+    <a href="courses.html">Courses</a>
+    <a href="categories.html" class="active">Categories</a>
+    <a href="instructors.html">Instructors</a>
+    <a href="#">About</a>
+  </div>
+  <div class="nav__right">
+    <a href="#">Login</a>
+    <button class="btn-primary">Register</button>
+  </div>
+</nav>
+
+<div class="categories-head">
+  <h1>Explore Categories</h1>
+  <p>Discover a wide range of courses tailored to help you achieve your professional and personal goals. Click any category to see its courses.</p>
+</div>
+
+<div class="category-grid" id="categoryGrid"></div>
+
+<footer class="footer">
+  <div>
+    <div class="footer__brand">EduVantage</div>
+    <p class="footer__meta">© 2024 EduVantage. Empowering lifelong learners globally.</p>
+  </div>
+  <div class="footer__col"><a href="#">Careers</a><a href="#">Blog</a></div>
+  <div class="footer__col"><a href="#">Privacy Policy</a><a href="#">Terms</a></div>
+  <div class="footer__col"><a href="#">Help Center</a><a href="#">Contact</a></div>
+</footer>
+
+<script>
+const CATEGORIES = [
+  {name:"Development", icon:"⟨⟩", count:1245, filterValue:"Computer Science", highlight:false},
+  {name:"Business", icon:"💼", count:850, filterValue:"Business", highlight:false},
+  {name:"Design", icon:"🖌", count:620, filterValue:"Design", highlight:false},
+  {name:"Marketing", icon:"📣", count:930, filterValue:"Marketing", highlight:true},
+  {name:"Finance", icon:"🏛", count:415, filterValue:"Finance", highlight:false},
+  {name:"Health", icon:"🛡", count:320, filterValue:"Health", highlight:false},
+  {name:"IT & Software", icon:"🔧", count:1100, filterValue:"Computer Science", highlight:false},
+  {name:"Photography", icon:"📷", count:285, filterValue:"Photography", highlight:false}
+];
+
+const grid = document.getElementById('categoryGrid');
+grid.innerHTML = CATEGORIES.map(c => `
+  <a class="category-card ${c.highlight ? 'selected' : ''}" href="courses.html?category=${encodeURIComponent(c.filterValue)}">
+    <div class="category-card__icon">${c.icon}</div>
+    <h3>${c.name}</h3>
+    <div class="count">${c.count.toLocaleString()} Courses</div>
+  </a>
+`).join('');
+</script>
+</body>
+</html>
