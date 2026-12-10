@@ -1,3 +1,6 @@
+# Only the React project in demo/ is tracked
+/*
+!/.gitignore
+!/demo/
 node_modules/
 dist/
-.vscode/
