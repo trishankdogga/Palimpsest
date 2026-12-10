@@ -12,8 +12,9 @@ function rhythm(ops) {
       Math.floor(((i + 1) * ops.length) / count),
     )
     return {
-      added: slice.reduce((sum, op) => sum + op.ins.length, 0),
-      removed: slice.reduce((sum, op) => sum + op.del.length, 0),
+      // Array.from counts an emoji as one character, matching the stats below.
+      added: slice.reduce((sum, op) => sum + Array.from(op.ins).length, 0),
+      removed: slice.reduce((sum, op) => sum + Array.from(op.del).length, 0),
     }
   })
 }
@@ -79,6 +80,13 @@ function Replay({ doc, onRestore }) {
           ),
         )}
       </div>
+
+      <ul className="legend" aria-label="What the colours mean">
+        <li><span className="fresh">Highlighted</span> just typed</li>
+        {ghosts && <li><del>Crossed out</del> erased</li>}
+        <li><i className="swatch added" /> writing</li>
+        <li><i className="swatch removed" /> deleting</li>
+      </ul>
 
       <div className="rhythm" aria-hidden="true">
         {bars.map((bar, i) => (

@@ -1,6 +1,7 @@
-# Only the React project in demo/ is tracked
+# Only the React project in demo/ and the README are tracked
 /*
 !/.gitignore
+!/README.md
 !/demo/
 node_modules/
 dist/

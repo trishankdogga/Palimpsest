@@ -39,7 +39,17 @@ header h1 {
   color: #d97706;
 }
 
+.how {
+  margin-top: 16px;
+  font-size: 15px;
+}
+
+.how strong {
+  color: var(--text-h);
+}
+
 nav,
+.footer,
 .controls {
   display: flex;
   flex-wrap: wrap;
@@ -49,7 +59,14 @@ nav,
 
 nav {
   gap: 8px;
-  margin: 24px 0 12px;
+  margin: 20px 0 12px;
+}
+
+.footer {
+  justify-content: space-between;
+  margin-top: 10px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
 }
 
 button,
@@ -115,14 +132,41 @@ textarea.paper {
   overflow-wrap: break-word;
 }
 
-.replay del {
+.replay del,
+.legend del {
   color: #dc2626;
   opacity: 0.45;
 }
 
-.replay .fresh {
+.replay .fresh,
+.legend .fresh {
   background: var(--accent-bg);
   border-bottom: 2px solid var(--accent);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+
+.swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.swatch.added {
+  background: var(--accent);
+}
+
+.swatch.removed {
+  background: #dc2626;
 }
 
 .rhythm {

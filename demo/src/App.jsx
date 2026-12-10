@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { edit, load, save } from './history.js'
+import { countText, edit, load, save } from './history.js'
 import Replay from './Replay.jsx'
 import './App.css'
 
@@ -32,6 +32,18 @@ function App() {
     setMode('write')
   }
 
+  const { words, characters } = countText(doc.text)
+
+  // Saves the current text to the user's computer as a plain text file.
+  function download() {
+    const url = URL.createObjectURL(new Blob([doc.text], { type: 'text/plain' }))
+    const link = document.createElement('a')
+    link.href = url
+    link.download = 'palimpsest.txt'
+    link.click()
+    URL.revokeObjectURL(url)
+  }
+
   function startOver() {
     if (window.confirm('Erase the document and its whole history? This cannot be undone.')) {
       setDoc({ base: '', ops: [], text: '' })
@@ -51,6 +63,11 @@ function App() {
         </span>
       </header>
 
+      <p className="how">
+        <strong>How it works:</strong> type in <em>Write</em>, then open <em>Replay</em> to watch
+        your text being written, including everything you deleted. It all stays in this browser.
+      </p>
+
       <nav>
         <button aria-pressed={mode === 'write'} onClick={() => setMode('write')}>
           Write
@@ -64,14 +81,25 @@ function App() {
       </nav>
 
       {mode === 'write' ? (
-        <textarea
-          className="paper"
-          aria-label="Document"
-          placeholder="Start writing. Change your mind. Then press Replay."
-          value={doc.text}
-          onChange={(event) => write(event.target.value, event.target.selectionEnd)}
-          autoFocus
-        />
+        <>
+          <textarea
+            className="paper"
+            aria-label="Document"
+            placeholder="Start writing. Change your mind. Then press Replay."
+            value={doc.text}
+            onChange={(event) => write(event.target.value, event.target.selectionEnd)}
+            autoFocus
+          />
+          <div className="footer">
+            <span>
+              {words} {words === 1 ? 'word' : 'words'} · {characters}{' '}
+              {characters === 1 ? 'character' : 'characters'}
+            </span>
+            <button disabled={!doc.text} onClick={download}>
+              Download .txt
+            </button>
+          </div>
+        </>
       ) : (
         <Replay doc={doc} onRestore={restore} />
       )}

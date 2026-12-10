@@ -28,12 +28,14 @@ export function diff(prev, next, caret = next.length) {
   }
 }
 
+// Performs one edit on a piece of text.
 export function applyOp(text, { at, del, ins }) {
   const chars = Array.from(text)
   chars.splice(at, Array.from(del).length, ...Array.from(ins))
   return chars.join('')
 }
 
+// Records a change: returns a new document with one more op in its history.
 export function edit(doc, next, caret, time) {
   if (next === doc.text) return doc
   let base = doc.base
@@ -78,6 +80,7 @@ export function buildCells({ base, ops }) {
   return cells
 }
 
+// What the document said after the first `step` edits.
 export function textAt(cells, step) {
   let out = ''
   for (const c of cells) if (c.born <= step && c.died > step) out += c.ch
@@ -97,6 +100,15 @@ export function runsAt(cells, step) {
   return runs
 }
 
+export function countText(text) {
+  const trimmed = text.trim()
+  return {
+    words: trimmed ? trimmed.split(/\s+/).length : 0,
+    characters: Array.from(text).length,
+  }
+}
+
+// Totals across the whole history, shown under the replay.
 export function stats({ ops }) {
   let typed = 0
   let erased = 0
@@ -109,6 +121,7 @@ export function stats({ ops }) {
   return { typed, erased, longestPause }
 }
 
+// `storage` is the browser's localStorage (or a stand-in during tests).
 export function load(storage) {
   let text = ''
   try {
